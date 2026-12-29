@@ -1,6 +1,6 @@
 # Handover: teknik sistem
 
-Son güncelleme: 17 Kasım 2026
+Son güncelleme: 29 Aralık 2026
 
 ## İlkeler
 
@@ -17,8 +17,8 @@ Son güncelleme: 17 Kasım 2026
 | Ses motoru | İki deck, pitch (önce key lock yok), 3 bant EQ, filtre, fader, crossfader | Web Audio API | Yok |
 | Kütüphane | Şarkı metadatası, dosya bağlantısı | IndexedDB, File System Access | v0'da localStorage |
 | Analiz | BPM, key, beat grid, phrase | Önce Rekordbox XML; sonra tarayıcıda analiz (kütüphane lisansı kontrol edilecek) | Yok |
-| Puanlama motoru | Görev + MIDI olayları + beat grid → puan ve tek cümlelik düzeltme | Saf TypeScript fonksiyonları, birim testli | Yok |
-| Müfredat | Seviyeler, dersler, drill tanımları, kabul toleransları | JSON | Taslak (VISION.md) |
+| Puanlama motoru | Görev + MIDI olayları + beat grid → puan ve tek cümlelik düzeltme | Saf TypeScript fonksiyonları, birim testli | İlk 3 drill için hazır (`src/scoring`); MIDI ve ses motoruna bağlı değil |
+| Müfredat | Seviyeler, dersler, drill tanımları, kabul toleransları | JSON | İlk 3 drill `src/curriculum/drills.json` içinde; dersler taslak (VISION.md) |
 | Beceri modeli | Teknik başına beceri puanı, sıradaki egzersiz seçimi | Basit kural/aralıklı tekrar | Yok |
 | AI partner | Şarkı seçimi (tarz + strateji), otomatik geçiş | Kural tabanlı; sonra öğrenen model | v0: rastgele |
 | Açıklama katmanı | Puanı ve partner kararını doğal dille anlatma | Dil modeli, küçük sunucu fonksiyonu | Son aşama |
@@ -32,7 +32,15 @@ Son güncelleme: 17 Kasım 2026
 - **Bas zamanlaması:** A'nın Low EQ'sunun kapandığı ve B'ninkinin açıldığı an, hedef phrase sınırına göre kaç vuruş/ms sapıyor.
 - **Çıkış:** A'nın fader eğrisi ve bitiş anı.
 
-Toleranslar ve ağırlıklar müfredat JSON'unda tanımlanır. Açık soru: hangi sapma kaç puan (REVIEW.md, madde 4).
+Toleranslar ve ağırlıklar `src/curriculum/drills.json` içinde tanımlanır. Her ölçümün üç eşiği var: sapma `full`'e kadar 100, `good`'da 80, `zero`'da 0 puan; arası doğrusal. Ölçütün puanı en kötü ölçümünden gelir, toplam puan ağırlıklı ortalamadır. İlk eşikler tahmindir ve FLX4 ile ayarlanacak.
+
+`scoreAttempt(drill, attempt)` şunları bekler (`src/scoring/types.ts`):
+
+- `beatTimes`: A'nın vuruşlarının duyulduğu anlar (beat grid + çalma konumu).
+- `initial` ve `events`: kontrollerin başlangıç konumu ve hareketleri; MIDI katmanı FLX4 değerlerini 0–1 (filtre −1–1) aralığına çevirir.
+- `sync`: ses motorundan düzenli tempo ve faz örnekleri. Her vuruşta en az bir örnek gerekir.
+
+B duyulmuyorsa ya da vuruşların %80'inden azında `sync` örneği varsa deneme puanlanmaz, nedeni yazılır. Crossfader henüz hesaba katılmıyor; ortada olduğu varsayılır.
 
 ## Veri modeli (hedef)
 
