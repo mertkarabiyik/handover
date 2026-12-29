@@ -1,6 +1,6 @@
 # Gereksinimler
 
-Ana kopya bu dosya. Takip görünümü: [Handover Gereksinim Listesi](https://claude.ai/artifact/FDJjaQJ8RxFu1a5fRC6FZH) (senkron tutulur). Son güncelleme: 17 Kasım 2026.
+Ana kopya bu dosya. Takip görünümü: [Handover Gereksinim Listesi](https://claude.ai/artifact/FDJjaQJ8RxFu1a5fRC6FZH) (senkron tutulur). Son güncelleme: 29 Aralık 2026.
 
 Tür: Z = Zorunlu, İ = İstek. Öncelik: Y = Yüksek, O = Orta, D = Düşük.
 
@@ -71,7 +71,7 @@ Tür: Z = Zorunlu, İ = İstek. Öncelik: Y = Yüksek, O = Orta, D = Düşük.
 
 | ID | Gereksinim | Tür | Durum | Önc. | Kabul kriteri |
 |---|---|---|---|---|---|
-| F-60 | Müfredat: seviyeler, dersler ve drill'ler toleranslarıyla tanımlanır | Z | Planlandı | Y | İlk 3 drill'in (beatmatch, bass swap, filtre) ölçütleri, toleransları ve ağırlıkları yazılı ve test edilebilir |
+| F-60 | Müfredat: seviyeler, dersler ve drill'ler toleranslarıyla tanımlanır | Z | Devam ediyor | Y | İlk 3 drill'in (beatmatch, bass swap, filtre) ölçütleri, toleransları ve ağırlıkları yazılı ve test edilebilir |
 | F-62 | Rekordbox XML'den beat grid ve cue noktaları okunur | Z | Planlandı | Y | İlk downbeat ve BPM'den phrase sınırları hesaplanır; Rekordbox'taki grid ile 10 ms içinde uyumlu |
 | F-24 | Kullanıcı kendi ses dosyasını cihazında çalar | Z | Planlandı | Y | Dosya sunucuya yüklenmez |
 | F-54 | Ses dosyalarında BPM, beat grid ve key tarayıcıda analiz edilir | Z | Planlandı | Y | BPM Rekordbox değerinden en fazla 0,5 farklı (Rekordbox XML'i olmayanlar için) |
@@ -84,7 +84,7 @@ Tür: Z = Zorunlu, İ = İstek. Öncelik: Y = Yüksek, O = Orta, D = Düşük.
 
 | ID | Gereksinim | Tür | Durum | Önc. | Kabul kriteri |
 |---|---|---|---|---|---|
-| F-22 | Geçiş provası puanlanır | Z | Planlandı | Y | Beatmatch, EQ ve fader zamanlaması için ayrı puan; her puan bir cümleyle açıklanır |
+| F-22 | Geçiş provası puanlanır | Z | Devam ediyor | Y | Beatmatch, EQ ve fader zamanlaması için ayrı puan; her puan bir cümleyle açıklanır |
 | F-58 | Geçiş sırasında anında ipucu | Z | Planlandı | O | Bas çakışması ya da kayan beat geçiş bitmeden görünür |
 | F-59 | Oturum özeti ve zaman içindeki gelişim | İ | Planlandı | O | Puanlar kaydedilir; önceki oturumlarla karşılaştırma |
 | F-61 | Beceri modeli: teknik başına puan, sıradaki egzersizi seçer | Z | Planlandı | Y | Zayıf teknik, güçlü olandan daha sık önerilir; puan son denemelere göre güncellenir |

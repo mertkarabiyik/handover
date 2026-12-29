@@ -1,0 +1,135 @@
+[
+  {
+    "id": "beatmatch",
+    "level": 2,
+    "title": "Beatmatch",
+    "beats": 64,
+    "graceBeats": 0,
+    "audibleAtBeat": 33,
+    "steps": [
+      "A yeni bir phrase'e girerken B'yi başlat.",
+      "İlk 32 vuruşta pitch ve jog ile B'yi A'ya oturt.",
+      "33. vuruştan 64. vuruşun sonuna kadar beat'leri üst üste tut."
+    ],
+    "criteria": [
+      {
+        "id": "start",
+        "title": "Başlatma",
+        "weight": 0.2,
+        "measures": [
+          { "type": "startTiming", "beat": 1, "tolerance": { "full": 0.1, "good": 0.5, "zero": 4 } }
+        ]
+      },
+      {
+        "id": "tempo",
+        "title": "Tempo",
+        "weight": 0.35,
+        "measures": [
+          { "type": "tempoDiff", "from": 33, "to": 65, "tolerance": { "full": 0.05, "good": 0.2, "zero": 2 } }
+        ]
+      },
+      {
+        "id": "hold",
+        "title": "Beat'leri üst üste tutma",
+        "weight": 0.45,
+        "measures": [
+          { "type": "phase", "from": 33, "to": 65, "tolerance": { "full": 10, "good": 25, "zero": 100 } }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bass-swap",
+    "level": 3,
+    "title": "Bass swap",
+    "beats": 32,
+    "graceBeats": 8,
+    "audibleAtBeat": 17,
+    "steps": [
+      "B'nin Low EQ'sunu tamamen kıs.",
+      "B'yi phrase başında başlat.",
+      "17. vuruşta A'nın Low'unu kapat, B'ninkini aç.",
+      "Kalan 16 vuruşta A'nın fader'ını indir."
+    ],
+    "criteria": [
+      {
+        "id": "beatmatch",
+        "title": "Beatmatch",
+        "weight": 0.3,
+        "measures": [
+          { "type": "tempoDiff", "from": 1, "to": 33, "tolerance": { "full": 0.05, "good": 0.2, "zero": 2 } },
+          { "type": "phase", "from": 1, "to": 33, "tolerance": { "full": 10, "good": 25, "zero": 100 } }
+        ]
+      },
+      {
+        "id": "bass",
+        "title": "Bas zamanlaması",
+        "weight": 0.45,
+        "measures": [
+          { "type": "lowCut", "deck": "A", "beat": 17, "tolerance": { "full": 0.1, "good": 0.5, "zero": 8 } },
+          { "type": "lowOpen", "deck": "B", "beat": 17, "tolerance": { "full": 0.1, "good": 0.5, "zero": 8 } }
+        ]
+      },
+      {
+        "id": "exit",
+        "title": "A'nın çıkışı",
+        "weight": 0.25,
+        "measures": [
+          { "type": "faderClose", "deck": "A", "beat": 33, "tolerance": { "full": 1, "good": 4, "zero": 16 } },
+          { "type": "fadeLength", "deck": "A", "beats": 16, "tolerance": { "full": 3, "good": 6, "zero": 16 } }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "filter",
+    "level": 4,
+    "title": "Filtre geçişi",
+    "beats": 32,
+    "graceBeats": 8,
+    "audibleAtBeat": 17,
+    "steps": [
+      "B'nin Low EQ'sunu tamamen kıs ve B'yi phrase başında başlat.",
+      "İlk 16 vuruşta A'nın filtresini high-pass yönünde yavaşça aç.",
+      "17. vuruşta B'nin Low'unu aç.",
+      "Kalan 16 vuruşta A'nın fader'ını indir; A sustuktan sonra filtreyi ortaya al."
+    ],
+    "criteria": [
+      {
+        "id": "beatmatch",
+        "title": "Beatmatch",
+        "weight": 0.25,
+        "measures": [
+          { "type": "tempoDiff", "from": 1, "to": 33, "tolerance": { "full": 0.05, "good": 0.2, "zero": 2 } },
+          { "type": "phase", "from": 1, "to": 33, "tolerance": { "full": 10, "good": 25, "zero": 100 } }
+        ]
+      },
+      {
+        "id": "sweep",
+        "title": "Filtre hareketi",
+        "weight": 0.35,
+        "measures": [
+          { "type": "filterReach", "deck": "A", "level": 0.7, "beat": 17, "tolerance": { "full": 1, "good": 3, "zero": 12 } },
+          { "type": "filterJump", "deck": "A", "tolerance": { "full": 0.12, "good": 0.25, "zero": 0.7 } }
+        ]
+      },
+      {
+        "id": "bass",
+        "title": "B'nin bası",
+        "weight": 0.25,
+        "measures": [
+          { "type": "lowOpen", "deck": "B", "beat": 17, "tolerance": { "full": 0.1, "good": 0.5, "zero": 8 } }
+        ]
+      },
+      {
+        "id": "exit",
+        "title": "A'nın çıkışı",
+        "weight": 0.15,
+        "measures": [
+          { "type": "faderClose", "deck": "A", "beat": 33, "tolerance": { "full": 1, "good": 4, "zero": 16 } },
+          { "type": "fadeLength", "deck": "A", "beats": 16, "tolerance": { "full": 3, "good": 6, "zero": 16 } }
+        ]
+      }
+    ]
+  }
+]

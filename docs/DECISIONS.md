@@ -4,6 +4,9 @@ Yeni kararlar en üste. Her satır: tarih, karar, neden.
 
 | Tarih | Karar | Neden |
 |---|---|---|
+| 2026-12-29 | Puanlama kuralı: her ölçümün üç eşiği var (`full` 100, `good` 80, `zero` 0 puan, arası doğrusal); bir ölçütün puanı en kötü ölçümününkidir ve açıklama o ölçümden gelir | Her puan tek cümleyle açıklanabilsin; eşikler koda dokunmadan `src/curriculum/drills.json` içinde değişsin |
+| 2026-12-29 | İlk toleranslar tahmindir (ör. beat kayması 10 / 25 / 100 ms, bas zamanlaması 0,1 / 0,5 / 8 vuruş); FLX4 ile gerçek denemelerden sonra ayarlanacak | Hazır bir ölçü kaynağı bulunmadı; bass swap ağırlıkları prototipteki 30/45/25 |
+| 2026-12-29 | Puanlama TypeScript + Vitest ile yazıldı; Vite, MIDI sayfasıyla birlikte eklenecek. Prototip derlemesiz kalır | Henüz derlenecek bir ekran yok |
 | 2026-11-17 | Tasarımdaki 5 ekran derlemesiz, tıklanabilir prototip olarak kuruldu (`index.html` + `src/ui/`); v0 `legacy/` altına taşındı. Vite + TypeScript, MIDI/puanlama kodu yazılırken (yapım sırası 1–3) kurulacak | Akışı FLX4 gelmeden görmek; bilgisayarda Node yok, prototip için gerekmiyor |
 | 2026-11-17 | REVIEW madde 9–12 prototipte çözüldü: "Örneği dinle" kütüphaneye kadar kapalı, B2B'de duraklat/bitir, drill'de sonuç kartı deneme sırasında gizli, ortak `.sr-only` sınıfı | Tasarımdaki küçük açıklar koda taşınmasın |
 | 2026-11-17 | Proje bilgisi depoda toplanır (`docs/`); gereksinimlerin ana kopyası `docs/REQUIREMENTS.md`, Sheets tablosu takip görünümü olarak senkron tutulur | Tek doğru kaynak; her oturum aynı yerden başlar |

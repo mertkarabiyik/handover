@@ -7,7 +7,7 @@
 1. **İki ayrı ürün var.** Yayındaki v0 set planlayıcı merkezli; tasarım antrenman merkezli. Kodda henüz ders, drill, ses motoru, MIDI yok. Karar: v0 prototip olarak kalır, yeni uygulama tasarımdaki yapıyla (ARCHITECTURE.md, kod yapısı) ayrı kurulur.
 2. **Veri modeli antrenmanı taşımıyor.** Drill ve B2B için beat grid, ilk downbeat, phrase, cue ve cihazdaki dosya bağlantısı gerekir; ne v0 modelinde ne Supabase şemasında var. İlerleme verisi (deneme, beceri, oturum) için tablo yok. Supabase etkinleştirilmeden önce şema ARCHITECTURE.md'deki modele göre yeniden yazılmalı.
 3. **Eksik ekranlar.** Kütüphane (Rekordbox XML içe aktarma, dosyaları bağlama), Set ve ilk kurulum (FLX4 bağlama, tarayıcı uyumu, MIDI izni) tasarlanmadı. Ana menüde Kütüphane ve Set linkleri boş.
-4. **Puanlama tanımsız.** Drill ekranı "bas zamanlaması 58" gösteriyor ama hangi sapmanın kaç puan olduğu, toleranslar ve ağırlıklar tanımlı değil. Mühendislik açısından en önemli boşluk; müfredat JSON'unda tanımlanmalı ve birim testlerle sabitlenmeli.
+4. **Puanlama tanımsız.** Drill ekranı "bas zamanlaması 58" gösteriyor ama hangi sapmanın kaç puan olduğu, toleranslar ve ağırlıklar tanımlı değil. **29 Aralık 2026: ilk üç drill için çözüldü** (`src/curriculum/drills.json`, `src/scoring`); eşikler FLX4 ile ayarlanacak. Mühendislik açısından en önemli boşluk; müfredat JSON'unda tanımlanmalı ve birim testlerle sabitlenmeli.
 
 ## Orta
 
@@ -27,6 +27,6 @@
 
 ## Sıradaki adım önerisi
 
-1. Puanlama toleranslarını ve ilk üç drill'in tanımını yaz (madde 4).
+1. ~~Puanlama toleranslarını ve ilk üç drill'in tanımını yaz (madde 4).~~ Yapıldı, 29 Aralık 2026.
 2. Kütüphane ve ilk kurulum ekranlarını tasarla (madde 3).
 3. FLX4 gelince MIDI test sayfası ve Rekordbox ile çakışma testi (madde 6).
